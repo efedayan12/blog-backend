@@ -19,16 +19,15 @@ class Agreement extends Model
         ];
     }
 
-    protected static function booted(): void 
+    protected static function booted(): void
     {
-    static::creating(function (Agreement $agreement) {
-    $agreement->slug ??= Str::slug($agreement->title);
-    });
+        static::creating(function (Agreement $agreement) {
+            $agreement->slug ??= Str::slug($agreement->title);
+        });
     }
 
     public function getRouteKeyName(): string
     {
         return 'slug';
     }
-
 }

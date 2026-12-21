@@ -18,7 +18,8 @@ class AgreementFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->unique()->sentence(3),
+            'content' => fake()->paragraphs(4, true),
         ];
     }
 }
