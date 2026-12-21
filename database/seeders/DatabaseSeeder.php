@@ -11,15 +11,24 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
+        $this->call(RoleSeeder::class);
+
         User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@blog.test',
-        ]);
+        ])->assignRole('super_admin');
+
+        User::factory()->create([
+            'name' => 'Editör',
+            'email' => 'editor@blog.test',
+        ])->assignRole('editor');
+
+        User::factory()->create([
+            'name' => 'Moderatör',
+            'email' => 'moderator@blog.test',
+        ])->assignRole('moderator');
 
         User::factory()->create([
             'name' => 'Test Kullanıcı',
